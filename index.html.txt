@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magiczne Choinki</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HUD / Nagłówek -->
+  <header id="hud">
+    <h1>🎄 Magiczne Choinki 🎄</h1>
+    <div id="menu">
+      <button onclick="chooseTree('skandynawska')">Skandynawska</button>
+      <button onclick="chooseTree('klasyczna')">Klasyczna</button>
+      <button onclick="chooseTree('fantasy')">Fantasy</button>
+    </div>
+  </header>
+
+  <!-- Obszar główny -->
+  <main id="main-area">
+    <!-- Panel wyświetlania choinki -->
+    <div id="tree-area">
+      <img id="tree" src="https://via.placeholder.com/200x300.png?text=Choinka" alt="Choinka">
+      <div id="decorations"></div>
+      <div id="tree-text"></div>
+    </div>
+
+    <!-- Panel customizacji -->
+    <div id="controls">
+      <h3>Dodaj bombkę</h3>
+      <button onclick="addDecoration('🔴')">🔴</button>
+      <button onclick="addDecoration('🟡')">🟡</button>
+      <button onclick="addDecoration('🔵')">🔵</button>
+
+      <h3>Światła</h3>
+      <input type="color" id="lights-color" onchange="changeLightsColor(this.value)" value="#ff0000">
+
+      <h3>Dodaj napis</h3>
+      <input type="text" id="tree-label" placeholder="Twój napis">
+      <button onclick="updateText()">Dodaj</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

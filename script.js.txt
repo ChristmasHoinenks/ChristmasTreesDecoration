@@ -1,0 +1,31 @@
+let decorations = [];
+let treeImg = document.getElementById('tree');
+
+function chooseTree(type) {
+  if(type === 'skandynawska') treeImg.src = 'https://via.placeholder.com/200x300.png?text=Skandynawska';
+  if(type === 'klasyczna') treeImg.src = 'https://via.placeholder.com/200x300.png?text=Klasyczna';
+  if(type === 'fantasy') treeImg.src = 'https://via.placeholder.com/200x300.png?text=Fantasy';
+
+  decorations = [];
+  document.getElementById('decorations').innerHTML = '';
+}
+
+function addDecoration(emoji) {
+  const deco = document.createElement('div');
+  deco.textContent = emoji;
+  deco.style.position = 'absolute';
+  deco.style.left = Math.random() * 150 + 'px';
+  deco.style.top = Math.random() * 250 + 'px';
+  deco.style.fontSize = '24px';
+  document.getElementById('decorations').appendChild(deco);
+  decorations.push(deco);
+}
+
+function changeLightsColor(color) {
+  treeImg.style.boxShadow = `0 0 20px 5px ${color}`;
+}
+
+function updateText() {
+  const text = document.getElementById('tree-label').value;
+  document.getElementById('tree-text').textContent = text;
+}
